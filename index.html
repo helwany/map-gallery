@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=c32cdbae-fbd8-4071-ba48-8dc0858f88a5
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>معرض أعمال إنتاج الخرائط | د. هيثم علواني GIS</title>
+<meta name="description" content="معرض 841 خريطة وشكلًا وجدولًا من إنتاج د. هيثم علواني: خرائط أعمال وأكاديمية، تحليل مكاني، خرائط مدن ومملكة وذكاء اصطناعي بنظم المعلومات الجغرافية GIS في السعودية.">
+<meta name="keywords" content="إنتاج خرائط, خرائط GIS, نظم المعلومات الجغرافية, كارتوجرافيا, خرائط الرياض, خرائط السعودية, تحليل مكاني, ArcGIS, QGIS, هيثم علواني">
+<meta property="og:title" content="معرض أعمال إنتاج الخرائط | د. هيثم علواني">
+<meta property="og:description" content="841 خريطة أعمال وأكاديمية عالية الدقة لدعم التخطيط واتخاذ القرار.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"معرض أعمال إنتاج الخرائط","author":{"@type":"Person","name":"Haitham Elwany","jobTitle":"GIS Expert, Consultant, and Advisor"},"inLanguage":"ar"}</script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Tahoma,Arial,sans-serif;background:#07151f;color:#eef7fa}
+header{padding:28px 18px 14px;text-align:center;background:linear-gradient(135deg,#063b4d,#0a6b5c)}
+h1{margin:0 0 8px;font-size:clamp(24px,6vw,42px)}header p{max-width:760px;margin:auto;line-height:1.9;color:#d7f0ea}
+nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:14px;position:sticky;top:0;background:#07151fee;z-index:5}
+button{border:1px solid #2a7f76;background:#0d2b3a;color:#fff;border-radius:999px;padding:9px 16px;font-size:15px;cursor:pointer}
+button.on{background:#0a9b7a}
+.search{display:block;margin:6px auto 0;width:min(560px,92vw);padding:12px 16px;border-radius:999px;border:1px solid #2a7f76;background:#0d2b3a;color:#fff;font-size:16px}
+.count{text-align:center;color:#8fd8c7;padding:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;padding:8px 16px 30px;max-width:1200px;margin:auto}
+.card{background:#0d2433;border-radius:16px;overflow:hidden;cursor:pointer;border:1px solid #1d4356}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#123}
+.card h3{margin:0;padding:12px;font-size:15px;line-height:1.6;min-height:64px}
+.card span{display:block;padding:0 12px 12px;color:#8fd8c7;font-size:13px}
+.more{display:block;margin:0 auto 90px;background:#0a9b7a;font-weight:800;padding:14px 28px}
+dialog{border:0;border-radius:18px;max-width:min(980px,96vw);max-height:94vh;overflow:auto;padding:0;background:#0d2433;color:#fff}
+dialog::backdrop{background:#000c}dialog img{width:100%;display:block}dialog .box{padding:18px;line-height:1.9}
+.close{position:sticky;top:10px;float:left;margin:10px;background:#c0392b;z-index:2}
+.wa{position:fixed;bottom:18px;left:18px;background:#25d366;color:#06351f;font-weight:800;padding:14px 20px;border-radius:999px;text-decoration:none;box-shadow:0 6px 24px #0008;z-index:9}
+footer{text-align:center;padding:24px 16px 90px;color:#a9c6cf;line-height:2}footer a{color:#8fd8c7}
+@media(max-width:520px){.grid{grid-template-columns:repeat(2,1fr);gap:10px;padding-inline:10px}}
+</style></head><body>
+<header><h1>🗺️ معرض أعمال إنتاج الخرائط</h1>
+<p>841 خريطة وشكلًا وجدولًا من إنتاج د. هيثم علواني بنفس تصنيف معرض الأعمال الأصلي: أبرز الخرائط، خرائط رسائل الماجستير والدكتوراه، الخرائط التاريخية وخرائط نظم المعلومات الجغرافية، الأشكال والجداول، التحليلات المكانية، خرائط المدن والمملكة، وخرائط الذكاء الاصطناعي. اضغط أي خريطة لعرضها بكامل جودتها مع توصيفها.</p>
+<input class="search" id="q" type="search" placeholder="ابحث باسم الخريطة…"></header>
+<nav id="cats"></nav><div class="count" id="count"></div>
+<main class="grid" id="grid"></main>
+<button class="more" id="more">عرض المزيد</button>
+<dialog id="dlg"><button class="close" onclick="dlg.close()">✕ إغلاق</button><img id="dimg" alt=""><div class="box"><h2 id="dtitle"></h2><p id="dcat"></p><p id="ddesc"></p>
+<p><a class="wa" style="position:static" href="https://wa.me/966565573893" target="_blank" rel="noopener">اطلب خريطة مشابهة عبر واتساب</a></p></div></dialog>
+<footer>د. هيثم علواني | GIS Expert, Consultant, and Advisor<br>
+<a href="https://bit.ly/projectsgis" target="_blank" rel="noopener">معرض الأعمال الأصلي</a> ·
+<a href="https://wa.me/966565573893" target="_blank" rel="noopener">واتساب 966565573893+</a><br>
+الصور المعروضة نسخ معاينة من المعرض الأصلي وقد تحمل علامة مائية.</footer>
+<a class="wa" href="https://wa.me/966565573893" target="_blank" rel="noopener">💬 واتساب</a>
+<script src="maps.js"></script>
+<script>
+const B='https://images.pixieset.com/98665399/',nav=document.getElementById('cats'),grid=document.getElementById('grid'),dlg=document.getElementById('dlg'),more=document.getElementById('more');
+let cur='الكل',shown=60;
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function filtered(){const q=document.getElementById('q').value.trim();return MAPS.filter(m=>(cur==='الكل'||m.c.includes(cur))&&(!q||m.t.includes(q)))}
+function render(){const f=filtered();document.getElementById('count').textContent=f.length+' عملًا'+(cur==='الكل'?' في جميع التصنيفات':' في تصنيف '+cur);
+grid.innerHTML=f.slice(0,shown).map(m=>{const i=MAPS.indexOf(m);return `<article class="card" onclick="openMap(${i})"><img loading="lazy" src="${B}${m.h}-large.jpg" alt="${esc(m.t)}"><h3>${esc(m.t)}</h3><span>${esc(m.c.join('، '))}</span></article>`}).join('')||'<p style="grid-column:1/-1;text-align:center">لا توجد أعمال في هذا التصنيف حاليًا.</p>';
+more.style.display=f.length>shown?'block':'none'}
+['الكل',...CATS].forEach((c,i)=>{const n=c==='الكل'?MAPS.length:MAPS.filter(m=>m.c.includes(c)).length;let b=document.createElement('button');b.textContent=`${c} (${n})`;if(!i)b.className='on';b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');cur=c;shown=60;render()};nav.appendChild(b)});
+document.getElementById('q').oninput=()=>{shown=60;render()};
+more.onclick=()=>{shown+=60;render()};
+function openMap(i){const m=MAPS[i];dimg.src=`${B}${m.h}-xxlarge.jpg`;dimg.alt=m.t;dtitle.textContent=m.t;dcat.textContent='التصنيف: '+m.c.join('، ');
+ddesc.textContent=`«${m.t}» عمل من أعمال د. هيثم علواني ضمن تصنيف ${m.c.join(' و')}، أُنتج بنظم المعلومات الجغرافية GIS لدعم التحليل المكاني والعرض العلمي والتخطيط واتخاذ القرار. لطلب خريطة مشابهة أو نسخة بمواصفات خاصة تواصل عبر واتساب.`;
+dlg.showModal();dlg.scrollTop=0}
+render();
+</script></body></html>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="c32cdbae-fbd8-4071-ba48-8dc0858f88a5" data-app-host="app.netlify.com" data-account-tier="free"></script>
