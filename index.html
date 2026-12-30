@@ -12,11 +12,8 @@
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,Tahoma,Arial,sans-serif;background:#07151f;color:#eef7fa}
 header{padding:28px 18px 14px;text-align:center;background:linear-gradient(135deg,#063b4d,#0a6b5c)}
 h1{margin:0 0 8px;font-size:clamp(24px,6vw,42px)}header p{max-width:760px;margin:auto;line-height:1.9;color:#d7f0ea}
-nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:14px;position:sticky;top:0;background:#07151fee;z-index:5;transition:padding .2s}
-nav select{display:none;width:min(560px,94vw);padding:11px 16px;border-radius:999px;border:1px solid #2a7f76;background:#0d2b3a;color:#fff;font-size:16px;cursor:pointer;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#8fd8c7 50%),linear-gradient(135deg,#8fd8c7 50%,transparent 50%);background-position:left 22px center,left 15px center;background-size:7px 7px;background-repeat:no-repeat;padding-left:42px}
-nav.compact{flex-wrap:nowrap;padding:8px 10px;box-shadow:0 6px 18px #0007}
-nav.compact button{display:none}
-nav.compact select{display:block}
+nav{display:flex;justify-content:center;padding:8px 10px;position:sticky;top:0;background:#07151fee;z-index:50;box-shadow:0 6px 18px #0007}
+nav select{display:block;width:min(560px,94vw);padding:11px 16px;border-radius:999px;border:1px solid #2a7f76;background:#0d2b3a;color:#fff;font-size:16px;cursor:pointer;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#8fd8c7 50%),linear-gradient(135deg,#8fd8c7 50%,transparent 50%);background-position:left 22px center,left 15px center;background-size:7px 7px;background-repeat:no-repeat;padding-left:42px}
 button{border:1px solid #2a7f76;background:#0d2b3a;color:#fff;border-radius:999px;padding:9px 16px;font-size:15px;cursor:pointer}
 button.on{background:#0a9b7a}
 .search{display:block;margin:6px auto 0;width:min(560px,92vw);padding:12px 16px;border-radius:999px;border:1px solid #2a7f76;background:#0d2b3a;color:#fff;font-size:16px}
@@ -57,11 +54,9 @@ function render(){const f=filtered();document.getElementById('count').textConten
 grid.innerHTML=f.slice(0,shown).map(m=>{const i=MAPS.indexOf(m);return `<article class="card" onclick="openMap(${i})"><img loading="lazy" src="${B}${m.h}-large.jpg" alt="${esc(m.t)}"><h3>${esc(m.t)}</h3><span>${esc(m.c.join('، '))}</span></article>`}).join('')||'<p style="grid-column:1/-1;text-align:center">لا توجد أعمال في هذا التصنيف حاليًا.</p>';
 more.style.display=f.length>shown?'block':'none'}
 const catSelect=document.getElementById('catSelect');
-function setCat(c){cur=c;shown=60;catSelect.value=c;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.cat===c));render()}
-['الكل',...CATS].forEach((c,i)=>{const n=c==='الكل'?MAPS.length:MAPS.filter(m=>m.c.includes(c)).length;let b=document.createElement('button');b.textContent=`${c} (${n})`;b.dataset.cat=c;if(!i)b.className='on';b.onclick=()=>setCat(c);nav.appendChild(b);let o=document.createElement('option');o.value=c;o.textContent=`${c} (${n}) ▾`;catSelect.appendChild(o)});
+function setCat(c){cur=c;shown=60;catSelect.value=c;render()}
+['الكل',...CATS].forEach((c,i)=>{const n=c==='الكل'?MAPS.length:MAPS.filter(m=>m.c.includes(c)).length;let o=document.createElement('option');o.value=c;o.textContent=`${c} (${n}) ▾`;catSelect.appendChild(o)});
 catSelect.onchange=()=>setCat(catSelect.value);
-const navTop=nav.offsetTop;
-addEventListener('scroll',()=>{nav.classList.toggle('compact',scrollY>navTop)},{passive:true});
 document.getElementById('q').oninput=()=>{shown=60;render()};
 more.onclick=()=>{shown+=60;render()};
 function openMap(i){const m=MAPS[i];dimg.src=`${B}${m.h}-xxlarge.jpg`;dimg.alt=m.t;dtitle.textContent=m.t;dcat.textContent='التصنيف: '+m.c.join('، ');
